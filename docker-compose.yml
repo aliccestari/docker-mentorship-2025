@@ -1,0 +1,55 @@
+services:
+  database:
+    build:
+      context: ./Database
+      dockerfile: Dockerfile
+    container_name: mentoring-db
+    env_file:
+      - ./Database/.env
+    volumes:
+      - mentoring-db-data:/var/lib/postgresql/data
+    networks:
+      - mentoring-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: mentoring-backend
+    env_file:
+      - ./Backend/.env
+    ports:
+      - "8000:8000"
+    networks:
+      - mentoring-network
+    depends_on:
+      database:
+        condition: service_healthy
+  
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: mentoring-frontend
+    env_file:
+      - ./Frontend/.env
+    ports:
+      - "3000:3000"
+    networks:
+      - mentoring-network
+    depends_on:
+      - backend
+
+volumes:
+  mentoring-db-data:
+    name: mentoring-db-data
+
+networks:
+  mentoring-network:
+    name: mentoring-network

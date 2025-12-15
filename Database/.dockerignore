@@ -1,0 +1,27 @@
+# Documentation
+README.md
+*.md
+
+# Environment files - NEVER include in Docker image
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backup files
+*.bak
+*.backup
+backup/
+
+# Logs
+*.log
+logs/
+

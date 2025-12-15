@@ -1,0 +1,22 @@
+.env
+.venv
+.DS_Store
+
+test.db
+
+__pycache__/
+# Node
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Python
+*.pyc
+.pytest_cache/
+
+# Misc
+.vscode/
+.idea/
+*.log

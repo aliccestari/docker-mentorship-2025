@@ -1,0 +1,42 @@
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+README.md
+
+# Environment files (handled separately per service)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node modules (each service builds its own)
+**/node_modules/
+
+# Python cache (each service builds its own)
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Build outputs
+**/dist/
+**/build/
+**/.next/
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+*.db
+
