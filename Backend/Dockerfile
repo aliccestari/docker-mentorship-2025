@@ -14,8 +14,8 @@ RUN uv pip install --system --no-cache .
 ## ------------------------------- Production Stage ------------------------------ ##
 FROM python:3.13-alpine AS production
 
-# RUN addgroup -g 1000 appuser && \
-#     adduser -D -u 1000 -G appuser appuser
+RUN addgroup -g 1000 appuser && \
+    adduser -D -u 1000 -G appuser appuser
 
 WORKDIR /app
 

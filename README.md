@@ -33,7 +33,15 @@ The easiest way to build and run the full stack.
 
 2. **Configure Environment Variables**
 
-   Create the following `.env` files to configure the services:
+   Copy the example environment files to create your local configuration:
+
+   ```bash
+   cp Database/env.example Database/.env
+   cp Backend/env.example Backend/.env
+   cp Frontend/env.example Frontend/.env
+   ```
+
+   Or manually create them with the following content:
 
    **Database** (`Database/.env`):
    ```env
